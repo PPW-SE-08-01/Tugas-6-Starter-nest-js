@@ -1,0 +1,15 @@
+# Dependencies & build output
+/node_modules
+/dist
+*.tsbuildinfo
+
+# Environment & logs
+.env
+.env.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test coverage & editor temp
+/coverage
+.DS_Store
