@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:3001
+
+### 1. Cek Root Endpoint
+GET {{baseUrl}}/
+
+### 2. Cek Health Endpoint
+GET {{baseUrl}}/health
+
+### 3. Ambil Semua Task
+GET {{baseUrl}}/tasks
+
+### 4. Tambah Task Baru (201 Created)
+# @name createdTask
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Menyelesaikan Praktikum Modul 9 NestJS",
+  "description": "Implementasi Controller, Service, DTO, ValidationPipe, Exception Filter, dan CORS",
+  "dueDate": "2026-12-20T17:00:00.000Z",
+  "priority": "high"
+}
+
+### 5. Filter Task berdasarkan priority & status done
+GET {{baseUrl}}/tasks?priority=high&done=false
+
+### 6. Ambil Detail Task berdasarkan ID
+@taskId = {{createdTask.response.body.id}}
+GET {{baseUrl}}/tasks/{{taskId}}
+
+### 7. Perbarui Status Task menjadi Selesai (PATCH)
+PATCH {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "done": true
+}
+
+### 8. Uji Validasi DTO — Title Kosong (400 Bad Request)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### 9. Uji Validasi DTO — Field Tidak Dikenal (400 Bad Request)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Task valid",
+  "unknownField": "ditolak"
+}
+
+### 10. Uji Exception Handling — ID Tidak Ditemukan (404 Not Found)
+GET {{baseUrl}}/tasks/id-tidak-ada
+
+### 11. Hapus Task (204 No Content)
+DELETE {{baseUrl}}/tasks/{{taskId}}
