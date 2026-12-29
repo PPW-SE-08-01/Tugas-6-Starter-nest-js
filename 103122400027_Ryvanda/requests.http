@@ -1,0 +1,51 @@
+### Cek server root
+GET http://localhost:3001/
+
+### Ambil semua task
+GET http://localhost:3001/tasks
+
+### Tambah task baru (valid)
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{
+  "title": "Belajar NestJS Dasar",
+  "description": "Implementasi Module, Controller, Service, DTO, dan Exception Filter",
+  "dueDate": "2026-12-31T17:00:00.000Z",
+  "priority": "high"
+}
+
+### Uji validasi judul kosong (400 Bad Request)
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### Uji validasi properti tidak dikenal (400 Bad Request)
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{
+  "title": "Task dengan field asing",
+  "unknownField": "should be rejected"
+}
+
+### Ambil task berdasarkan ID (ganti <id> dengan id hasil POST)
+GET http://localhost:3001/tasks/<id>
+
+### Perbarui task (ganti <id> dengan id hasil POST)
+PATCH http://localhost:3001/tasks/<id>
+Content-Type: application/json
+
+{
+  "done": true,
+  "priority": "low"
+}
+
+### Hapus task (ganti <id> dengan id hasil POST)
+DELETE http://localhost:3001/tasks/<id>
+
+### Uji data tidak ditemukan (404 Not Found)
+GET http://localhost:3001/tasks/tidak-ada
