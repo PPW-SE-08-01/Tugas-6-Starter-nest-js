@@ -20,6 +20,11 @@ Pada Tugas 6 (Modul 9), data masih disimpan sementara di memori (*in-memory arra
 
 ```text
 103122400027_Ryvanda/
+├── assets/
+│   ├── build-lint-test.png
+│   ├── crud-api-nestjs.png
+│   ├── struktur-folder-mvc.png
+│   └── validasi-error-handling.png
 ├── src/
 │   ├── common/
 │   │   └── filters/
@@ -60,6 +65,8 @@ Pada Tugas 6 (Modul 9), data masih disimpan sementara di memori (*in-memory arra
 ## Pembahasan Implementasi (Modul 9)
 
 ### 1. Setup Proyek & Konfigurasi Global (`src/main.ts`, `src/app.module.ts`)
+![Struktur Folder Proyek NestJS & Arsitektur MVC](./assets/struktur-folder-mvc.png)
+
 - Aplikasi dibuat menggunakan `NestFactory.create(AppModule)` dan dijalankan di port `3001` (`process.env.PORT ?? 3001`).
 - **CORS** diaktifkan untuk origin `http://localhost:5173`.
 - **`ValidationPipe` global** diaktifkan dengan opsi:
@@ -112,12 +119,18 @@ Format respons error terstandar:
 ## Hasil Verifikasi & Pengujian
 
 ### 1. Build, Lint, Unit Test, dan E2E Test
+![Hasil Build, Lint, Unit Test, dan E2E Test Tugas 6](./assets/build-lint-test.png)
+
 - `npm run build` — lulus tanpa error.
 - `npm run lint` (`oxlint --type-aware src/ test/`) — `Found 0 warnings and 0 errors.`
 - `npm test` (`vitest run`) — **3 test files passed, 9/9 tests passed**.
 - `npm run test:e2e` — **1 test file passed, 4/4 tests passed** (full CRUD, validasi 400 judul kosong & field asing, 404 format terstandar).
 
 ### 2. Pengujian Live HTTP (`curl`)
+
+![Pengujian CRUD REST API Tugas 6](./assets/crud-api-nestjs.png)
+
+![Pengujian Validasi Input dan HttpExceptionFilter Tugas 6](./assets/validasi-error-handling.png)
 
 ```text
 GET / -> HTTP/1.1 200 OK
